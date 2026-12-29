@@ -1,0 +1,157 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://game_manager.gd" id="2_gm"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_task"]
+radius = 1.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_marker"]
+size = Vector3(1, 0.2, 1)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("2_gm")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707, -0.5, 0.5, 0, 0.707, 0.707, -0.707, -0.5, 0.5, 0, 10, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="Floor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+size = Vector3(40, 0.2, 40)
+
+[node name="WallN" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -20)
+size = Vector3(40, 6, 0.5)
+
+[node name="WallS" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 20)
+size = Vector3(40, 6, 0.5)
+
+[node name="WallE" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 3, 0)
+size = Vector3(0.5, 6, 40)
+
+[node name="WallW" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 3, 0)
+size = Vector3(0.5, 6, 40)
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 5)
+
+[node name="TaskFiles" type="Area3D" parent="." groups=["task"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, -6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TaskFiles"]
+shape = SubResource("SphereShape3D_task")
+
+[node name="Marker" type="MeshInstance3D" parent="TaskFiles"]
+mesh = SubResource("BoxMesh_marker")
+
+[node name="Label3D" type="Label3D" parent="TaskFiles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+text = "File TPS reports"
+font_size = 32
+
+[node name="TaskCoffee" type="Area3D" parent="." groups=["task"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, -8)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TaskCoffee"]
+shape = SubResource("SphereShape3D_task")
+
+[node name="Marker" type="MeshInstance3D" parent="TaskCoffee"]
+mesh = SubResource("BoxMesh_marker")
+
+[node name="Label3D" type="Label3D" parent="TaskCoffee"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+text = "Refill coffee"
+font_size = 32
+
+[node name="TaskPrinter" type="Area3D" parent="." groups=["task"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, 4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TaskPrinter"]
+shape = SubResource("SphereShape3D_task")
+
+[node name="Marker" type="MeshInstance3D" parent="TaskPrinter"]
+mesh = SubResource("BoxMesh_marker")
+
+[node name="Label3D" type="Label3D" parent="TaskPrinter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+text = "Fix printer"
+font_size = 32
+
+[node name="TaskPlant" type="Area3D" parent="." groups=["task"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, 5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TaskPlant"]
+shape = SubResource("SphereShape3D_task")
+
+[node name="Marker" type="MeshInstance3D" parent="TaskPlant"]
+mesh = SubResource("BoxMesh_marker")
+
+[node name="Label3D" type="Label3D" parent="TaskPlant"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+text = "Water plant"
+font_size = 32
+
+[node name="TaskShred" type="Area3D" parent="." groups=["task"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TaskShred"]
+shape = SubResource("SphereShape3D_task")
+
+[node name="Marker" type="MeshInstance3D" parent="TaskShred"]
+mesh = SubResource("BoxMesh_marker")
+
+[node name="Label3D" type="Label3D" parent="TaskShred"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+text = "Shred docs"
+font_size = 32
+
+[node name="TaskDeliver" type="Area3D" parent="." groups=["task"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 8)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TaskDeliver"]
+shape = SubResource("SphereShape3D_task")
+
+[node name="Marker" type="MeshInstance3D" parent="TaskDeliver"]
+mesh = SubResource("BoxMesh_marker")
+
+[node name="Label3D" type="Label3D" parent="TaskDeliver"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+text = "Deliver memo"
+font_size = 32
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="TimeLabel" type="Label" parent="CanvasLayer/HUD"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 220.0
+offset_bottom = 50.0
+text = "Time: 120"
+
+[node name="TasksLabel" type="Label" parent="CanvasLayer/HUD"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 55.0
+offset_right = 220.0
+offset_bottom = 85.0
+text = "Tasks: 0/6"
+
+[node name="ProgressLabel" type="Label" parent="CanvasLayer/HUD"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 90.0
+offset_right = 220.0
+offset_bottom = 120.0
+text = "Progress: 0%"
